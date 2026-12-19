@@ -1,0 +1,17 @@
+{
+  "name": "hold-still",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Take your own ID photo without seeing the screen.",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/server.js --demo",
+    "dev": "node --watch-path=src src/server.js",
+    "check": "node scripts/check.js",
+    "test": "node --test"
+  },
+  "dependencies": { "@smartspectra/node-sdk": "3.5.0" }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold Still: take your own ID photo without seeing the screen</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="sampleTag" class="sample-tag" hidden>Sample mode. This is a drawing, not a camera.</p>
+
+<main>
+  <section id="welcome" aria-labelledby="title">
+    <h1 id="title" tabindex="-1">Hold Still</h1>
+    <p class="lead">Take your own ID photo without seeing the screen. Hold Still tells you where to move, then takes the picture when your face is straight, your eyes are open and you are still.</p>
+
+    <form id="setup">
+      <fieldset>
+        <legend>Photo size</legend>
+        <label><input type="radio" name="preset" value="mm35x45" checked> 35 × 45 mm, used in many countries</label>
+        <label><input type="radio" name="preset" value="in2x2"> 2 × 2 inch, US style</label>
+      </fieldset>
+      <div id="cameraRow" class="field" hidden>
+        <label for="camera">Camera</label>
+        <select id="camera" name="camera"></select>
+      </div>
+      <fieldset>
+        <legend>How should it talk to you?</legend>
+        <label><input type="radio" name="voice" value="speak" checked> Speak out loud</label>
+        <label><input type="radio" name="voice" value="reader"> Use my screen reader</label>
+        <label><input type="checkbox" name="tones" checked> Play guide tones. They come from the side you should move toward, and speed up as you get closer.</label>
+      </fieldset>
+      <fieldset>
+        <legend>Skip a check that does not suit you</legend>
+        <label><input type="checkbox" name="skip" value="neutral"> Expression</label>
+        <label><input type="checkbox" name="skip" value="eyes"> Open eyes</label>
+        <label><input type="checkbox" name="skip" value="tilt"> Head tilt</label>
+        <label><input type="checkbox" name="skip" value="mouth"> Closed mouth</label>
+      </fieldset>
+
+      <h2>Your camera and your data</h2>
+      <ul>
+        <li>The camera turns on only after you agree, and turns off as soon as the photo is taken.</li>
+        <li>Presage SmartSpectra reads your face position, blinks, talking and expression on this computer. Hold Still uses them only to time the photo.</li>
+        <li>The photo stays in this page until you delete it, take another or close the page. Saving puts a copy in your downloads. Nothing is uploaded or kept by Hold Still.</li>
+        <li>The SDK contacts Presage to check the licence key. Its optional usage reports are switched off.</li>
+      </ul>
+      <p class="actions">
+        <button type="submit" id="begin">I agree, turn on the camera</button>
+        <button type="button" id="sample" class="quiet">Try it with a sample person</button>
+      </p>
+      <p id="keyNote" hidden>The camera needs a Presage key. Add it to the .env file and restart, or try the sample person now.</p>
+      <p id="startError" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="session" aria-label="Taking your photo" hidden>
+    <p id="instruction" class="instruction">Getting ready.</p>
+    <dl class="signals" id="signals" aria-hidden="true">
+      <div data-signal="face"><dt>Face</dt><dd>Waiting</dd></div>
+      <div data-signal="expression"><dt>Expression</dt><dd>Waiting</dd></div>
+      <div data-signal="blink"><dt>Eyes</dt><dd>Waiting</dd></div>
+      <div data-signal="talking"><dt>Voice</dt><dd>Waiting</dd></div>
+    </dl>
+    <div class="finder" id="finder">
+      <video id="video" playsinline muted aria-hidden="true"></video>
+      <canvas id="stage" width="960" height="720" aria-hidden="true"></canvas>
+      <div class="frame" id="frame" aria-hidden="true"><span id="hold"></span></div>
+    </div>
+    <p class="actions">
+      <button type="button" id="cancel">Stop</button>
+      <button type="button" id="now" class="quiet">Take it now anyway</button>
+      <button type="button" id="switch" class="quiet" hidden>Switch camera</button>
+    </p>
+    <p class="keys" id="cameraName"></p>
+    <p class="keys">Press Escape to stop. Press R to hear the last instruction again.</p>
+  </section>
+
+  <section id="result" aria-labelledby="resultTitle" hidden>
+    <div class="result-grid">
+      <img id="photo" alt="Your ID photo">
+      <div>
+        <h2 id="resultTitle" tabindex="-1">Photo taken</h2>
+        <ul id="report"></ul>
+        <p class="actions">
+          <button type="button" id="save">Save photo</button>
+          <button type="button" id="again" class="quiet">Take another</button>
+          <button type="button" id="discard" class="quiet">Delete it</button>
+        </p>
+        <p class="fine">Hold Still checks framing, not official rules. Compare the photo with the rules from whoever asked for it.</p>
+      </div>
+    </div>
+  </section>
+  <section id="debug" aria-labelledby="debugTitle" hidden>
+    <h2 id="debugTitle">Test readings</h2>
+    <p>Numbers only, one line a second. No pictures are recorded.</p>
+    <textarea id="readings" rows="8" readonly aria-label="Test readings"></textarea>
+    <p class="actions"><button type="button" id="copyReadings" class="quiet">Copy readings</button></p>
+  </section>
+</main>
+
+<p id="live" class="visually-hidden" aria-live="assertive"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
